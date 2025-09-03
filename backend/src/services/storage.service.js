@@ -1,10 +1,9 @@
-const ImageKit = require("imagekit");
-
-const imagekit = new ImageKit({
-    publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
-    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
-    urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT
-});
+// Dummy storage service (no ImageKit)
+module.exports = {
+  upload: async () => {
+    return { url: "https://via.placeholder.com/300" }; // always return dummy image
+  }
+};
 
 async function uploadFile(file, fileName) {
     const result = await imagekit.upload({
